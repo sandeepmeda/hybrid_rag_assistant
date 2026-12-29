@@ -16,3 +16,15 @@ Hybrid RAG CLI over operations runbooks (`data/sample_runbook.txt`) combining BM
 - `python src/ingest.py`
 - `python src/retrieve.py "restart Node Manager bitools status" --top-k 2`
 - `python src/answer.py "How do I recover Node Manager and verify BI status?" --top-k 2`
+
+## Evaluation
+
+Run the retrieval benchmark:
+
+```bash
+python -m src.eval
+```
+
+Current baseline (`data/sample_runbook.txt`, `top_k=3`):
+- **Recall@3:** `1.00` (2/2)
+- **MRR@3:** `0.75`
