@@ -1,0 +1,21 @@
+# Middleware & BI Operations Runbook
+
+## 1. Service Health Check
+- Verify WebLogic AdminServer and BI managed servers are running before business hours.
+- Check process status using the domain status script under bitools/bin/status.sh.
+- Confirm HTTP health endpoints return 200 and no OutOfMemoryError appears in server logs.
+
+## 2. Node Manager Recovery
+- If Node Manager stops responding, inspect nodemanager.log for port conflicts or stale lock files.
+- Restart Node Manager with startNodeManager.sh from the domain bin directory.
+- Re-verify managed server reachability from the AdminServer console.
+
+## 3. RCU & Database Connectivity
+- When report queries fail with connection pool exhaustion, check datasource limits and JDBC URLs.
+- Validate Repository Creation Utility (RCU) schemas and listener availability on the database host.
+- After database maintenance, test a lightweight metadata query before reopening user traffic.
+
+## 4. Post-Deployment Verification
+- Clear stale cache entries only if dashboards show outdated schema definitions.
+- Tail diagnostic and access logs for 10 minutes after deployment to catch 500 errors or slow SQL.
+- Escalate to on-call DBA if deadlock counts spike or replication lag exceeds SLA.
